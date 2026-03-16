@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-green-dark: #1a2e0e;
+  --color-green: #2d4a1e;
+  --color-green-mid: #3d6128;
+  --color-green-light: #5a8a3a;
+  --color-green-pale: #e8f0e0;
+  --color-gold: #b8935a;
+  --color-gold-light: #d4b07a;
+  --color-cream: #faf6ef;
+  --color-cream-dark: #f0e8d8;
+  --color-brown: #6b4226;
+  --color-text: #1a2812;
+  --color-text-muted: #5a6650;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "DM Sans", sans-serif;
+}
+
+:root {
+  --green-dark: #1a2e0e;
+  --green: #2d4a1e;
+  --green-mid: #3d6128;
+  --green-light: #5a8a3a;
+  --green-pale: #e8f0e0;
+  --gold: #b8935a;
+  --gold-light: #d4b07a;
+  --cream: #faf6ef;
+  --cream-dark: #f0e8d8;
+  --brown: #6b4226;
+  --text: #1a2812;
+  --text-muted: #5a6650;
+}
+
+@layer base {
+  body {
+    background-color: var(--cream);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Custom Utilities based on prompt */
+@layer utilities {
+  .text-tiny-caps {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opactiy='0.4'/%3E%3C/svg%3E");
+  }
+  .dot-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}
+
+/* Base keyframes for animations */
+@keyframes orbFloat {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-30px); }
+  100% { transform: translateY(0); }
+}
+
+.animate-orb-float {
+  animation: orbFloat 8s infinite ease-in-out;
+}
